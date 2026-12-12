@@ -60,16 +60,16 @@ get_system_python() {
 
 CLI_PYTHON="$(get_system_python)"
 
-# Prefer project .venv when present (same interpreter as `uv run` / `uv sync`) so STT packages
-# installed by setup land in the venv we actually run. Otherwise ~/.local/share/orateur/venv
-# (GPU/CUDA story for installs without a dev tree).
+# ~/.local/share/orateur/venv is the runtime setup installs (CUDA/ROCm whisper).
+# The project .venv from `uv sync` does not have that GPU build, so it must not
+# win when the runtime venv exists. `uv run` still uses .venv directly.
 VENV_PYTHON="${USER_DATA_DIR}/venv/bin/python"
 if [ "$STANDALONE_MODE" -eq 1 ]; then
     PYTHON_CMD="$VENV_PYTHON"
+elif [ -x "$VENV_PYTHON" ]; then
+    PYTHON_CMD="$VENV_PYTHON"
 elif [ -f "$PACKAGE_ROOT/.venv/bin/python" ]; then
     PYTHON_CMD="$PACKAGE_ROOT/.venv/bin/python"
-elif [ -f "$VENV_PYTHON" ]; then
-    PYTHON_CMD="$VENV_PYTHON"
 else
     PYTHON_CMD="${CLI_PYTHON:-}"
 fi
