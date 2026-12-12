@@ -138,6 +138,7 @@ def _run_ui_daemon(*, events_only: bool = False) -> None:
                 if audio.start_recording(level_callback=on_recording_level):
                     _emit("recording_started", {"mode": mode})
                 else:
+                    recording_mode = None
                     _emit_error("Failed to start recording")
 
             elif action == "stop_recording":

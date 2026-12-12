@@ -169,6 +169,7 @@ def run(config: ConfigManager | None = None) -> None:
             if audio.start_recording(level_callback=on_level):
                 m("recording_started", mode="stt")
             else:
+                recording_for[0] = None
                 m("error", message="Failed to start recording")
 
     def on_secondary():
@@ -200,6 +201,7 @@ def run(config: ConfigManager | None = None) -> None:
             if audio.start_recording(level_callback=on_level_sec):
                 m("recording_started", mode="stt")
             else:
+                recording_for[0] = None
                 m("error", message="Failed to start recording")
 
     def on_sts():
@@ -224,6 +226,7 @@ def run(config: ConfigManager | None = None) -> None:
             if audio.start_recording(level_callback=on_level_sts):
                 m("recording_started", mode="sts")
             else:
+                recording_for[0] = None
                 m("error", message="Failed to start recording")
 
     def on_tts():
