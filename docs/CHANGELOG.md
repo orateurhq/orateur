@@ -1,6 +1,11 @@
 # CHANGELOG
 
 
+## v0.5.4 (2026-12-12)
+### Bug fixes
+
+* fix(launcher): prefer the installed runtime venv over the project .venv ([`856ba27`](https://github.com/orateurhq/orateur/commit/856ba27547e1d26803201bd58118e0255c16d519))
+* fix(audio): stop recording reliably on PipeWire and capture Bluetooth headsets ([`6eca72c`](https://github.com/orateurhq/orateur/commit/6eca72c08fff42f1e9864215b3ce8b7e4fe788d6))
 ## v0.5.3 (2026-10-05)
 ### Performance improvements
 

@@ -1,6 +1,6 @@
 [project]
 name = "orateur"
-version = "0.5.3"
+version = "0.5.4"
 description = "Minimal local speech-to-text and speech-to-speech"
 readme = "README.md"
 authors = [
